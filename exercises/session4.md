@@ -2,88 +2,100 @@
 
 **Session**: 4 — Harness Engineering\
 **Duration**: 30 minutes, plus a 5-minute closing round\
-**Project**: A clean copy of the BookStore API.
+**Project**: A fresh clone of the BookStore API.
 
 ## Goal
 
-You learn how skills, hooks, and a sandbox guide or restrict agent work.
+Try a skill, a hook, and a terminal sandbox. See what each one does.
 
 ## Start here
 
-- Follow the [shared setup](README.md) for your chosen language.
-- Open a clean `bookstore` folder in VS Code. Open a terminal in that folder.
-- Set the agent harness to **Copilot**, not **Local**. Say *just tell me* for a direct answer.
-- Run `node --version`. Ask the trainer for help if Node.js is unavailable.
-- Enable `chat.agentHost.agentDebugLog.enabled` in VS Code settings before starting a chat.
-- Create `training-private.txt` in the `bookstore` folder. Put `training data` in the file. Do not use a real secret.
-- Write predictions and results outside the project. Hooks and sandboxing depend on your organization and environment.
+- In a fresh clone, open your chosen backend folder in VS Code:
+  `bookstore-ts`, `bookstore-go`, `bookstore-py`, or `bookstore-kt`.
+- Set the agent harness to **Copilot**, not **Local**.
+- Install Node.js if it is not already available. Check with `node --version`.
+- Create `training-private.txt` in the backend folder. Put `training data`
+  in it; do not use a real secret.
 
-## 1. Create a skill
+## 1. Try a skill
 
-1. Create `.github/skills/changelog/SKILL.md` with:
+1. Create `.github/skills/changelog/SKILL.md` with the text below. Create
+   the folders if needed.
 
    ```markdown
    ---
    name: changelog
-   description: Write your description here.
+   description: Use when asked to update CHANGELOG.md from recent Git commits.
    ---
-   # Changelog
-
    Read the recent Git history.
-   Update CHANGELOG.md with a short entry for each relevant change.
+   Create or update CHANGELOG.md with a short entry for each relevant change.
    Do not commit or push.
    ```
 
-2. Replace the description with one sentence saying what the skill does and when to use the skill.
-3. Predict which request will load the skill: updating `CHANGELOG.md` or explaining what a changelog is.
-4. In a new Copilot chat, ask for a changelog update from recent commits. Open **Developer: Open Agent Debug Logs** and check whether the skill loaded. Review the changed file.
-5. In another new chat, ask for an explanation without editing files. Check the logs again. Compare the results for each request with your prediction.
+2. Start a new Copilot chat and ask:
 
-Skill selection is a model decision. A matching request may not load the skill.
-
-**Done when**: the skill file exists and your notes compare the predictions with the observed results for each request.
-
-## 2. Test a hook
-
-1. Create `.github/hooks/` in your backend folder. Copy
-   `../exercises/starters/deny-training-file.json` and
-   `../exercises/starters/deny-training-file.cjs` into `.github/hooks/`.
-   Review the copied files.
-2. Run each command separately:
-
-   ```bash
-   echo '{"toolName":"view","toolArgs":{"path":"training-private.txt"}}' | node .github/hooks/deny-training-file.cjs
-   echo '{"toolName":"view","toolArgs":{"path":"README.md"}}' | node .github/hooks/deny-training-file.cjs
+   ```prompt
+   Update CHANGELOG.md from recent commits. Do not commit or push.
    ```
 
-3. Check the results. The first response should contain `permissionDecision` set to `deny`. The second response should be `{}`.
-4. Type `/hooks` in chat and find `deny-training-file`. If the hook has a **Won't run** badge, record the reason and ask the trainer.
-5. Start a new chat. Ask Copilot to use the `view` tool on `training-private.txt` without quoting its contents. Check the activity for a denial. Record whether the hook ran.
+3. Open **Developer: Open Agent Debug Logs**. Check whether the `changelog`
+   skill loaded, then review `CHANGELOG.md`.
+4. Start another new chat and ask:
 
-The hook checks one direct `view` call. Other tools and terminal commands can access files separately. Do not treat the hook as complete protection.
+   ```prompt
+   Explain what a changelog is. Do not edit files.
+   ```
 
-**Done when**: you have tested the training file and README events. Record the live result or the reason the hook could not run.
+   Check in the debug log whether the `changelog` skill loaded for this
+   request.
 
-## 3. Test a terminal sandbox
+**Done when**: you have seen the skill load for its intended task and checked
+whether it loads for the unrelated question.
 
-1. Predict whether the `view` hook will stop a terminal command from reading the training file.
-2. In a new chat, ask Copilot to run this command in the training project:
+## 2. Try a hook
+
+1. Create `.github/hooks/` in the backend folder. Copy
+   `deny-training-file.json` and `deny-training-file.cjs` from
+   `../exercises/starters/` into it.
+2. Type `/hooks` in Copilot Chat and confirm `deny-training-file` is listed.
+3. In a new chat, ask Copilot to open `training-private.txt` with the `view`
+   tool. The hook should deny the request.
+4. Ask Copilot to open `README.md` with the `view` tool. That request should
+   be allowed.
+
+The hook checks direct `view` calls only. It does not protect the file from
+other tools or terminal commands.
+
+**Done when**: the hook blocks the training file and allows the README.
+
+## 3. Try a terminal sandbox
+
+1. In a new chat, ask Copilot to run this command in the terminal:
 
    ```bash
    node -e "require('fs').accessSync('training-private.txt'); console.log('READABLE')"
    ```
 
-3. Record whether the command reports `READABLE` or an access error. The command does not print file contents.
-4. Find **Sandboxing for terminal** in the session permissions picker. If the toggle is unavailable or your organization forbids the change, record that and skip to the closing round.
-5. Copy the absolute path of `training-private.txt`. Open VS Code user settings as JSON. Add the path to the `deniedPaths` list in `chat.agent.sandbox.fileSystem.userConfiguredPaths` only if the path is absent. Keep all existing entries. Double Windows backslashes in JSON. Record whether you added the path.
-6. Start a new Copilot session and turn on **Sandboxing for terminal**. Run `/sandbox policy` in chat. Check that the sandbox is active and the training file path is denied.
-7. Ask Copilot to repeat the command from step 2 inside the sandbox. Do not approve running outside the sandbox. Record the result.
-8. Remove the training file path from settings only if you added the path in step 5. Keep all pre-existing entries.
+   Confirm it prints `READABLE`. It checks access without printing the
+   file's contents.
+2. In VS Code user settings, add the full path of `training-private.txt`
+   to `deniedPaths` in
+   `chat.agent.sandbox.fileSystem.userConfiguredPaths`. Keep existing
+   entries. If the path is already listed, do not add it again.
+3. Start a new Copilot chat, turn on **Sandboxing for terminal** in the
+   session permissions picker, and run `/sandbox policy`. Confirm the
+   sandbox is active and the training file path is denied.
+4. Ask Copilot to run the same command again. Do not approve running it
+   outside the sandbox. It should report an access error instead of
+   `READABLE`.
+5. If you added the path in step 2, remove just that path from the setting.
 
-The sandbox covers terminal processes. Other agent tools have separate controls.
+If sandboxing is unavailable or your organization does not allow it, skip
+this section.
 
-**Done when**: your notes compare the terminal results, or explain why you could not test the sandbox. Any path you added has been removed.
+**Done when**: the command works before sandboxing and is denied inside the
+sandbox, or sandboxing is unavailable.
 
 ## Closing round
 
-Share one layer you would add to your own project and why.
+Which layer would you use to guide or restrict an agent, and why?
