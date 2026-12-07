@@ -11,13 +11,13 @@ and data needed for a task.
 
 ## Start here
 
-- Follow the [shared setup](README.md) for your chosen backend language.
+- Follow the [shared setup](README.md) for your chosen language.
 - Start with a clean copy of BookStore. Open the `bookstore` folder in
   VS Code and open a terminal there.
 - Run `uv --version`. Ask the trainer if `uv` is unavailable.
 - Start the API using your language's start command in the
   [language reference](README.md#language-reference). The API creates
-  `store.db` in the backend folder and adds training data on its first
+  `store.db` in your BookStore folder and adds training data on its first
   run. Keep the API running.
 
 - Turn on the VS Code setting `chat.agentHost.agentDebugLog.enabled`
@@ -150,7 +150,7 @@ from task 3. A narrow tool returns only the data that one question needs.
 2. **Predict the useful data.** Write whether the new tool needs review
    text, an author biography, or a book ID in its response.
 3. **Request the tool and tests.** Ask Copilot to add the tool to
-   `../mcp-sqlite/server.py`. This shared file is outside the backend
+   `../mcp-sqlite/server.py`. This shared file is outside the BookStore
    workspace; review any request to access it. Ask for a focused test with
    a temporary database: one book with a review, one book without a
    review, and the empty result. Keep the database connection read-only.

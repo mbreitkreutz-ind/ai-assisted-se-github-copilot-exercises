@@ -81,4 +81,4 @@ store.db
 
 # Local MCP registration and gate results
 .mcp.json
-headless/out/
+programmatic/out/

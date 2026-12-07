@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review the latest commit with Copilot CLI. Run from the chosen backend folder.
+"""Review the latest commit with Copilot CLI. Run from your BookStore folder.
 
 Options:
   --rules-from-base  read team-rules.md from the parent commit (HEAD^), so a
@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES = ROOT / "headless" / "team-rules.md"
-OUT = ROOT / "headless" / "out"
+RULES = ROOT / "programmatic" / "team-rules.md"
+OUT = ROOT / "programmatic" / "out"
 
 
 def fail(message: str) -> None:
@@ -93,7 +93,7 @@ def last_answer(jsonl: str) -> str:
 
 def read_rules(from_base: bool) -> str:
     if from_base:
-        return git("show", "HEAD^:headless/team-rules.md")
+        return git("show", "HEAD^:programmatic/team-rules.md")
     try:
         return RULES.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:

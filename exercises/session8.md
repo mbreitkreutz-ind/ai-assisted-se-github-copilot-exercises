@@ -11,7 +11,7 @@ which part of the harness helped your work.
 
 ## Start here
 
-- Follow the [shared setup](README.md) for your chosen backend language.
+- Follow the [shared setup](README.md) for your chosen language.
 - Start with a clean copy of BookStore. The capstone does not require
   files from an earlier session.
 - Open the `bookstore` folder in VS Code. Open a terminal in that folder.
@@ -62,7 +62,7 @@ propose another BookStore task with the trainer.
    README. Keep the backend running in its original terminal. Start the
    backend from a separate terminal using your language's command in the
    [language reference](README.md#language-reference).
-   For the MCP task, keep the backend workspace, start the backend once
+   For the MCP task, keep the BookStore workspace, start the backend once
    to create `store.db`, and review access to the shared server outside
    that workspace. The API task needs no running server for its automated test.
 

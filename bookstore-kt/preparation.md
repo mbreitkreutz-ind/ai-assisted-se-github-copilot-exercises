@@ -60,7 +60,7 @@ All languages use the [shared exercises](../exercises/README.md) in the
 repository-root `exercises/` folder. Start with [Session 1](../exercises/session1.md).
 Keep this language folder open as your coding workspace.
 
-## 4. Node.js, Python, uv, and Spec Kit
+## 4. Node.js, Python, uv, Spec Kit, and OpenSpec
 
 Install [Node.js](https://nodejs.org/) 20.19+ or 22.12+ and
 [Python](https://www.python.org/downloads/) 3.11 or later. Install
@@ -81,15 +81,23 @@ uv tool install specify-cli
 specify --version
 ```
 
+Install [OpenSpec](https://github.com/Fission-AI/OpenSpec) too. Session 6 uses
+Spec Kit or OpenSpec:
+
+```bash
+npm install -g @fission-ai/openspec@latest
+openspec --version
+```
+
 In the `bookstore-course/bookstore-web` folder, run `npm ci` to check the
 web dependencies.
-Session 6 initializes Spec Kit in its own clean copy. Initialization can
+Session 6 initializes Spec Kit or OpenSpec in its own clean copy. Initialization can
 download files, so confirm that your network and organization permit it.
 
 ## Checklist
 
 - VS Code Copilot Chat and Copilot CLI work with your training account.
-- Git, JDK 17, Node.js, Python, `uv`, and `specify` run in a terminal.
+- Git, JDK 17, Node.js, Python, `uv`, `specify`, and `openspec` run in a terminal.
 - You can clone a fresh copy of the course repository for each session.
 - The backend returns a response and `npm ci` completes in `bookstore-web`.
 

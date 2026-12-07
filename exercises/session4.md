@@ -10,11 +10,11 @@ Try a skill, a hook, and a terminal sandbox. See what each one does.
 
 ## Start here
 
-- In a fresh clone, open your chosen backend folder in VS Code:
+- In a fresh clone, open your BookStore folder in VS Code:
   `bookstore-ts`, `bookstore-go`, `bookstore-py`, or `bookstore-kt`.
 - Set the agent harness to **Copilot**, not **Local**.
 - Install Node.js if it is not already available. Check with `node --version`.
-- Create `training-private.txt` in the backend folder. Put `training data`
+- Create `training-private.txt` in your BookStore folder. Put `training data`
   in it; do not use a real secret.
 
 ## 1. Try a skill
@@ -54,7 +54,7 @@ whether it loads for the unrelated question.
 
 ## 2. Try a hook
 
-1. Create `.github/hooks/` in the backend folder. Copy
+1. Create `.github/hooks/` in your BookStore folder. Copy
    `deny-training-file.json` and `deny-training-file.cjs` from
    `../exercises/starters/` into it.
 2. Type `/hooks` in Copilot Chat and confirm `deny-training-file` is listed.

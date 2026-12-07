@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from headless import gate
+from programmatic import gate
 
 
 class TestGateWorkspace(unittest.TestCase):
@@ -48,7 +48,7 @@ class TestGateWorkspace(unittest.TestCase):
             project = root / "bookstore-go"
             project.mkdir()
             (project / "go.mod").touch()
-            output = root / "headless" / "out"
+            output = root / "programmatic" / "out"
             answer = {"verdict": "pass", "findings": []}
             response = json.dumps({
                 "type": "assistant.message",

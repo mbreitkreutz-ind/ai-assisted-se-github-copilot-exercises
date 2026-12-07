@@ -16,4 +16,4 @@ session3-*.diff
 training-private.txt
 docs/security-audit.md
 .mcp.json
-headless/out/
+programmatic/out/

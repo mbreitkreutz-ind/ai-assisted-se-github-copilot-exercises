@@ -48,7 +48,7 @@ You learn to guide a coding agent with a clear request, a plan, and a test.
 6. Run the new test again. Run the existing validation test for your
    language too:
 
-   | Language | Command from the backend folder |
+   | Language | Command from your BookStore folder |
    | --- | --- |
    | TypeScript | `bun test tests/handler/review.test.ts -t "CreateReview validation"` |
    | Go | `go test ./internal/handler -run TestCreateReviewValidation -v` |

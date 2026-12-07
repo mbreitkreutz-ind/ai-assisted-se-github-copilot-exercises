@@ -10,5 +10,5 @@
 /docs
 
 # Shared review gate runtime files
-/headless/out/
-/headless/__pycache__/
+/programmatic/out/
+/programmatic/__pycache__/

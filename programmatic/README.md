@@ -1,17 +1,17 @@
 # Copilot CLI review gate
 
-Run `uv run --script ../headless/gate.py` from your chosen backend folder
+Run `uv run --script ../programmatic/gate.py` from your BookStore folder
 (`bookstore-ts`, `bookstore-go`, `bookstore-py`, or `bookstore-kt`), not the
 repository root. The gate selects the test command from that folder and
 runs Copilot CLI there. It sends the latest repository commit diff and
-the repository-root `headless/team-rules.md` to Copilot CLI. Use training
+the repository-root `programmatic/team-rules.md` to Copilot CLI. Use training
 data only. Do not send secrets or private production code.
 
 The gate runs Copilot CLI with `--output-format=json` and reads the last
 assistant message from that output. It asks Copilot for a JSON verdict and
 checks the response. A pass exits with code 0; a block exits with code 1. A
 failed command or invalid response exits with code 2. The verdict is saved in
-the repository-root `headless/out/` as a `.json` file, and the session
+the repository-root `programmatic/out/` as a `.json` file, and the session
 transcript (`--share`) as a `.md` file with the same name.
 
 Options:
@@ -31,5 +31,5 @@ gate's local regression tests without calling Copilot CLI, run this from
 the repository root:
 
 ```bash
-uv run --no-project python -m unittest headless.test_gate -v
+uv run --no-project python -m unittest programmatic.test_gate -v
 ```

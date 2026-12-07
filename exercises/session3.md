@@ -14,7 +14,7 @@ request without and with team instructions.
 
 ## Start here
 
-- In the fresh clone, open your chosen backend folder in VS Code:
+- In the fresh clone, open your BookStore folder in VS Code:
   `bookstore-ts`, `bookstore-go`, `bookstore-py`, or `bookstore-kt`. The
   sheet calls this folder `bookstore`.
 - Set the agent harness to **Copilot**, not **Local**. Use the same model

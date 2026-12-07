@@ -9,18 +9,20 @@ commands for your chosen language below; the tasks and outcomes are the same.
 - Read your language project's `preparation.md` before the course.
 - Start every session from a fresh clone in a new folder. Keep earlier work
   and your notes separately.
-- Open only your chosen backend folder in VS Code, not the repository root.
-  The sheets call this folder `bookstore`. Run backend commands there.
+- Your BookStore folder is the API project for your language: `bookstore-ts`,
+  `bookstore-go`, `bookstore-py` or `bookstore-kt`. The sheets call it
+  `bookstore`. Open only that folder in VS Code, not the repository root,
+  and run all commands there.
 - Read the shared sheets from this repository's `exercises/` folder, or on
-  GitHub. From your backend folder, that folder is `../exercises/`.
+  GitHub. From your BookStore folder, that folder is `../exercises/`.
 - Set the agent harness to **Copilot**, not **Local**.
 - Session 6 uses the sibling `bookstore-web/` folder as its workspace.
-- Shared helpers stay at the repository root: `headless/` for the review
-  gate and `mcp-sqlite/` for the MCP server. From a backend terminal, use
-  `../headless/` and `../mcp-sqlite/`. Review shared files before approving
-  access outside the backend workspace.
+- Shared helpers stay at the repository root: `programmatic/` for the review
+  gate and `mcp-sqlite/` for the MCP server. From a terminal in your BookStore folder, use
+  `../programmatic/` and `../mcp-sqlite/`. Review shared files before approving
+  access outside the BookStore workspace.
 - Git branches and commits belong to the whole repository, even when your
-  terminal is in one backend folder.
+  terminal is in one BookStore folder.
 
 Commands marked `bash` use Git Bash on Windows. In PowerShell, use
 `.\gradlew.bat` instead of `./gradlew` for Kotlin.
@@ -38,11 +40,11 @@ Commands marked `bash` use Git Bash on Windows. In PowerShell, use
 
 ## Language reference
 
-All source paths below are relative to the chosen backend folder.
+All source paths below are relative to your BookStore folder.
 
 ### TypeScript
 
-- Backend folder: `bookstore-ts/`
+- BookStore folder: `bookstore-ts/`
 - Search function: `search` in `src/store/book.ts`
 - Store tests: `tests/store/book.test.ts`
 - Routes: `src/server.ts`
@@ -62,7 +64,7 @@ bun test tests/store/book.test.ts
 
 ### Go
 
-- Backend folder: `bookstore-go/`
+- BookStore folder: `bookstore-go/`
 - Search method: `Search` in `internal/store/book.go`
 - Store tests: `internal/store/book_test.go`
 - Routes: `main.go`
@@ -82,7 +84,7 @@ go test ./internal/store -run "^TestBook" -v
 
 ### Python
 
-- Backend folder: `bookstore-py/`
+- BookStore folder: `bookstore-py/`
 - Search method: `search` in `bookstore/store/book.py`
 - Store tests: `tests/store/test_book.py`
 - Routes: `bookstore/server.py`
@@ -102,7 +104,7 @@ uv run --no-project python -m unittest tests.store.test_book -v
 
 ### Kotlin
 
-- Backend folder: `bookstore-kt/`
+- BookStore folder: `bookstore-kt/`
 - Search method: `search` in `src/main/kotlin/bookstore/store/BookStore.kt`
 - Store tests: `src/test/kotlin/bookstore/store/BookStoreTest.kt`
 - Routes: `src/main/kotlin/bookstore/Server.kt`
