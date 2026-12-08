@@ -7,12 +7,10 @@ Pick **Spec Kit** or **OpenSpec**. The feature and the steps are the same:
 a visitor browses books, opens one and sees its author. Do not write
 application code.
 
-## Why specs
-
-An agent that gets a vague request fills the gaps with guesses. Spec-driven
-development gives it files to work from instead. You write down what you want,
-check it, and only then let the agent write code. Each file answers one
-question, and you review it before the next step:
+An agent that gets a vague request fills the gaps with guesses. Specs give it
+files to work from, and you review each file before the next step. A mistake
+costs less in a one-page spec than in 400 lines of code. You stop before the
+code and review the files only.
 
 | File | Question it answers |
 | --- | --- |
@@ -20,9 +18,6 @@ question, and you review it before the next step:
 | Spec | What does the visitor need, and why? |
 | Plan | How will we build it? |
 | Task list | In which steps? |
-
-A mistake is cheaper to fix in a one-page spec than in 400 lines of code. In
-this exercise you stop before the code and review the files only.
 
 ## Start
 
