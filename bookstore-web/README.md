@@ -2,8 +2,8 @@
 
 This folder is an intentionally empty frontend for the BookStore API.
 [Session 6](../exercises/session6.md) uses Spec Kit to plan a frontend.
-The web option in [Session 8](../exercises/session8.md) builds a small book
-list from a fresh copy.
+[Session 8](../exercises/session8.md) builds the book list and book
+details pages from a fresh copy.
 
 ## Run the backend and web server
 

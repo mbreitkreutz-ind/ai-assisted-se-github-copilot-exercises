@@ -16,7 +16,8 @@ commands for your chosen language below; the tasks and outcomes are the same.
 - Read the shared sheets from this repository's `exercises/` folder, or on
   GitHub. From your BookStore folder, that folder is `../exercises/`.
 - Set the agent harness to **Copilot**, not **Local**.
-- Session 6 uses the sibling `bookstore-web/` folder as its workspace.
+- Sessions 6 and 8 use the sibling `bookstore-web/` folder as their workspace.
+  Session 8 also needs the backend of your language running.
 - Shared helpers stay at the repository root: `programmatic/` for the review
   gate and `mcp-sqlite/` for the MCP server. From a terminal in your BookStore folder, use
   `../programmatic/` and `../mcp-sqlite/`. Review shared files before approving

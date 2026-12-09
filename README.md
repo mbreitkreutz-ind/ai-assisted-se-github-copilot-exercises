@@ -19,7 +19,8 @@ session, read the matching sheet in the repository-root
 [Session 1](exercises/session1.md). The shared
 [language reference](exercises/README.md#language-reference) lists the paths
 and commands for your chosen language. Keep the language folder open as
-your coding workspace; Session 6 uses `bookstore-web` instead.
+your coding workspace; Sessions 6 and 8 use `bookstore-web` instead, with
+your backend running.
 
 Start every session from a fresh clone in a new folder, and keep earlier
 work in a separate folder.

@@ -147,3 +147,9 @@ Then, for both:
    or the idea, if they do.
 3. Run the check: `/speckit-analyze` (Spec Kit) or `openspec validate <change>`
    in the terminal (OpenSpec).
+
+## Keep these files
+
+Session 8 builds the book browser from your task list, so keep your Session 6
+folder. You will copy `specs/` (or `openspec/`) and the glossary from it. Do not copy
+`.specify/`.
