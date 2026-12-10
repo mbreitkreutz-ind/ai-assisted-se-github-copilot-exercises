@@ -60,9 +60,18 @@ call in the logs.
 4. In a fresh chat, ask for the current number of books and all authors tied
    for the most books. Ask Copilot to use `execute_query`.
 5. Open the Chat view's **...** menu and select **Show Agent Debug Logs**.
-   Find the `execute_query` call and read its SQL and result.
+   Find the `execute_query` call and read its SQL and result. If the summary shows zero tool
+   calls or the call is missing from **View Logs**, open **AHP Log** from
+   the session summary and filter for `toolCall`. Near the response time,
+   expand `chat/toolCallComplete` and check `_meta.mcpToolName` to find
+   the right tool. Its `result.content` contains the returned rows. Match
+   its `toolCallId` to a `chat/toolCallReady` event to find the SQL
+   in `toolInput`.
 6. Compare with step 1. What did the database confirm or change?
 
+If the server is missing, check that BookStore is the open workspace root
+and that `.mcp.json` is in that folder. If the server does not start, check
+both absolute paths and the `uv` command. The MCP server output shows the error. 
 If the server does not start, check the absolute `cwd`, the `uv` command and
 that `store.db` exists. The MCP server output shows the error.
 
